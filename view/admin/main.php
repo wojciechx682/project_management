@@ -9,10 +9,18 @@
                 <div class="tile-title">Projects</div>
                 <?php
                     // Liczba WSZYSTKICH projetków w systemie (admin)
-                    query("SELECT COUNT(*) AS numberOfProjects FROM project", "displayNumberOfProjects", []);
+                    query("SELECT COUNT(*) 
+                           AS numberOfProjects 
+                           FROM project", 
+                           "displayNumberOfProjects", 
+                           []);
 
-                    // Liczba WSZYSTKICH zespołów w systemie
-                    query("SELECT COUNT(*) AS numberOfTasks FROM task", "displayNumberOfTasks", []);
+                    // Liczba WSZYSTKICH tasków w systemie
+                    query("SELECT COUNT(*) 
+                           AS numberOfTasks 
+                           FROM task", 
+                           "displayNumberOfTasks", 
+                           []);
                 ?>
             </div>
         </div>
@@ -27,14 +35,17 @@
                 <div class="tile-title">Teams</div>
                 <?php
                     // Liczba WSZYSTKICH zespołów w systemie
-                    query("SELECT COUNT(*) AS numberOfTeams
-                         FROM team", "displayNumberOfTeams", []);
+                    query("SELECT COUNT(*) 
+                           AS numberOfTeams
+                           FROM team", 
+                           "displayNumberOfTeams", 
+                           []);
 
                     // Liczba unikalnych użytkowników przypisanych do jakiegokolwiek zespołu
                     query("SELECT COUNT(DISTINCT user_id) AS numberOfMembers
-                         FROM team_user",
-                        "displayNumberOfMembers",
-                            []);
+                           FROM team_user",
+                           "displayNumberOfMembers",
+                           []);
                 ?>
             </div>
         </div>
